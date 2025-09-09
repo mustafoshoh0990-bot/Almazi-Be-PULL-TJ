@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Fire - Вход администратора</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 2px,
+                rgba(255, 255, 255, 0.03) 2px,
+                rgba(255, 255, 255, 0.03) 4px
+            );
+            z-index: -1;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .admin-icon {
+            font-size: 4em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .title {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid #bdc3c7;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            color: #2c3e50;
+        }
+
+        input[type="password"]:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 15px rgba(52, 152, 219, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 15px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(52, 152, 219, 0.4);
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .flash-messages {
+            margin-bottom: 25px;
+        }
+
+        .flash-message {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+            animation: slideInDown 0.5s ease-out;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .flash-message.error {
+            background-color: #ffe6e6;
+            color: #c0392b;
+            border: 2px solid #e74c3c;
+        }
+
+        .security-note {
+            background: linear-gradient(135deg, #ecf0f1, #d5dbdb);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: left;
+            border-left: 4px solid #3498db;
+        }
+
+        .security-note h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .security-note p {
+            color: #7f8c8d;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .back-link {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px solid #ecf0f1;
+        }
+
+        .back-link a {
+            color: #3498db;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link a:hover {
+            color: #2c3e50;
+            transform: translateX(-5px);
+        }
+
+        .password-requirements {
+            text-align: left;
+            font-size: 0.9em;
+            color: #95a5a6;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 40px 25px;
+                margin: 10px;
+            }
+
+            .title {
+                font-size: 1.8em;
+            }
+
+            .admin-icon {
+                font-size: 3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="admin-icon">🔐</div>
+
+        <h1 class="title">Админ панель</h1>
+        <p class="subtitle">Вход для администратора</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/admin-auth">
+            <div class="form-group">
+                <label for="password">Пароль администратора</label>
+                <input type="password" id="password" name="password" required
+                       placeholder="Введите пароль администратора"
+                       autocomplete="current-password">
+                <div class="password-requirements">
+                    Введите пароль для доступа к административной панели
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">🚪 Войти в админку</button>
+        </form>
+
+        <div class="security-note">
+            <h4>🛡️ Безопасность</h4>
+            <p>
+                Доступ к административной панели ограничен. Здесь вы сможете просматривать
+                всех зарегистрированных игроков, их данные и статистику регистраций.
+            </p>
+        </div>
+
+        <div class="back-link">
+            <a href="/">
+                <span>←</span>
+                <span>Вернуться на главную страницу</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Фокус на поле пароля при загрузке страницы
+        window.addEventListener('load', function() {
+            document.getElementById('password').focus();
+        });
+
+        // Анимация при вводе пароля
+        const passwordInput = document.getElementById('password');
+        passwordInput.addEventListener('input', function() {
+            if (this.value.length > 0) {
+                this.style.borderColor = '#27ae60';
+                this.style.boxShadow = '0 0 15px rgba(39, 174, 96, 0.3)';
+            } else {
+                this.style.borderColor = '#bdc3c7';
+                this.style.boxShadow = 'none';
+            }
+        });
+
+        // Добавляем эффект при отправке формы
+        document.querySelector('form').addEventListener('submit', function() {
+            const submitBtn = document.querySelector('.submit-btn');
+            submitBtn.innerHTML = '🔄 Проверка...';
+            submitBtn.disabled = true;
+        });
+
+        // Обработка клавиши Enter
+        passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.querySelector('form').submit();
+            }
+        });
+
+        // Эффект печатной машинки для заголовка
+        const title = document.querySelector('.title');
+        const originalText = title.textContent;
+        title.textContent = '';
+
+        let i = 0;
+        const typeWriter = () => {
+            if (i < originalText.length) {
+                title.textContent += originalText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        };
+
+        setTimeout(typeWriter, 500);
+    </script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Fire - Регистрация</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff6b35, #f7931e, #ffcc02);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            border-color: #ff6b35;
+            outline: none;
+            box-shadow: 0 0 10px rgba(255, 107, 53, 0.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .flash-messages {
+            margin-bottom: 20px;
+        }
+
+        .flash-message {
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .flash-message.error {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 1px solid #ef5350;
+        }
+
+        .requirements {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: left;
+            font-size: 0.9em;
+        }
+
+        .requirements h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .requirements ul {
+            color: #666;
+            padding-left: 20px;
+        }
+
+        .requirements li {
+            margin-bottom: 5px;
+        }
+
+        .admin-link {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .admin-link a {
+            color: #666;
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: color 0.3s ease;
+        }
+
+        .admin-link a:hover {
+            color: #ff6b35;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+
+            .logo {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🔥 FREE FIRE</div>
+        <p class="subtitle">Регистрация игрока</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/register">
+            <div class="form-group">
+                <label for="uid">UID игрока</label>
+                <input type="text" id="uid" name="uid" required
+                       placeholder="Введите ваш UID (9-14 цифр)"
+                       pattern="[0-9]{9,14}"
+                       title="UID должен содержать только цифры, длина от 9 до 14 символов">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required
+                       placeholder="example@gmail.com"
+                       pattern=".*@gmail\.com$"
+                       title="Email должен заканчиваться на @gmail.com">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <input type="text" id="password" name="password" required
+                       placeholder="Введите пароль от Аккаунта Фри Фаер!"
+                       minlength="6"
+                       title="Пароль должен содержать минимум 6 символов">
+            </div>
+
+            <div class="requirements">
+                <h4>Требования к регистрации:</h4>
+                <ul>
+                    <li>UID: только цифры, длина 9-14 символов</li>
+                    <li>Email: должен заканчиваться на @gmail.com</li>
+                    <li>Пароль: минимум 6 символов</li>
+                </ul>
+            </div>
+
+            <button type="submit" class="submit-btn">Зарегистрироваться</button>
+        </form>
+
+        <div class="admin-link">
+            <a href="/login-admin">Вход для администратора</a>
+        </div>
+    </div>
+
+    <script>
+        // Валидация формы на клиенте
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const uid = document.getElementById('uid').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            let errors = [];
+
+            // Проверка UID
+            if (!/^\d{9,14}$/.test(uid)) {
+                errors.push('UID должен содержать только цифры и быть длиной от 9 до 14 символов');
+            }
+
+            // Проверка email
+            if (!email.endsWith('@gmail.com')) {
+                errors.push('Email должен заканчиваться на @gmail.com');
+            }
+
+            // Проверка пароля
+            if (password.length < 6) {
+                errors.push('Пароль должен содержать минимум 6 символов');
+            }
+
+            if (errors.length > 0) {
+                e.preventDefault();
+                alert('Ошибки валидации:\n' + errors.join('\n'));
+            }
+        });
+
+        // Ограничение ввода только цифр для UID
+        document.getElementById('uid').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+    </script>
+</body>
+</html>
